@@ -1,0 +1,19 @@
+# Copyright (c) 2025-2026 BlackShield LDA
+# SPDX-License-Identifier: Apache-2.0
+# Weekly update pull requests, one per ecosystem.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: weekly
+    groups:
+      github-actions:
+        patterns: ["*"]
+  - package-ecosystem: pip
+    directory: "/tools"
+    schedule:
+      interval: weekly
+    groups:
+      pip:
+        patterns: ["*"]
