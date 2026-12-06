@@ -56,7 +56,7 @@ Out of scope:
 | Revision | Supported |
 | --- | --- |
 | `main` | yes |
-| `v1.0.0` | fixes land on `main` and in the next release |
+| `v1.1.0` | fixes land on `main` and in the next release |
 
 Protocol version 1 is the only version (`spec/transport.md` section 15).
 `main` is published on <https://shieldled.github.io/shieldnet-protocol/>, which
