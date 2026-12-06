@@ -417,8 +417,14 @@ difference is a bug.
 
 ### Discovery record
 
-The discovery record is specified in `spec/application.md` Section 8; the
-specification still reserves `_sled_x1._udp`. Everything in it is unauthenticated
+The discovery record is specified in `spec/application.md` Section 8. The service
+type names a device family (`_sled_<family>._udp`) rather than coming from a fixed
+list, so a maker can add a family, as the ESP32-S3 reference board did with
+`_sled_s3._udp`, without a revision of the specification and without every
+controller being updated: a controller enumerates the service types on the link and
+browses every `_sled_` one. `_sled_s1._udp` and `_sled_l1._udp` are browsed
+directly as well, because a device whose mDNS responder does not answer the
+enumeration would otherwise not be found. Everything in it is unauthenticated
 and is a hint for choosing what to dial (R7).
 
 ### What this does not cover

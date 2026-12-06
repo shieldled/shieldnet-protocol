@@ -1538,7 +1538,7 @@ A device advertises itself with DNS-SD over multicast DNS [RFC6762], [RFC6763].
 
 | Element | Value |
 | --- | --- |
-| Service type | `_sled_s1._udp` or `_sled_l1._udp`; the device's family fixes which. `_sled_x1._udp` is reserved. A controller SHOULD browse at least `_sled_s1._udp` and `_sled_l1._udp` |
+| Service type | `_sled_<family>._udp`, where `<family>` is 1 to 10 lowercase letters and digits and the device's family fixes it: for example `_sled_s1._udp`, `_sled_l1._udp`, `_sled_s3._udp`. Families are named by the device's maker and carry no meaning in this document |
 | SRV port | the device's ShieldNet UDP port |
 | Instance name and host name | one DNS label of letters, digits and hyphens, at most 63 octets, unique on the link and stable across restarts |
 | TXT `type` | `LedMatrix` for a device that drives LEDs. Other values are defined by the device's family and carry no meaning in this document; a controller MUST NOT reject an unknown `type` |
@@ -1548,7 +1548,18 @@ A device advertises itself with DNS-SD over multicast DNS [RFC6762], [RFC6763].
 - Where the identifier string is a canonical 36-character UUID, the transport
   `device_id` ([SN-TRANSPORT]) is the UUID's last six bytes followed by two zero
   bytes.
+- A device SHOULD answer DNS-SD service type enumeration ([RFC6763] Section 9,
+  a PTR query for `_services._dns-sd._udp.local`) with its service type.
+- A controller finds the devices of every family: it SHOULD enumerate the service
+  types on the link, browse each one whose service name starts with `sled_`
+  (compared without regard to letter case), and also browse `_sled_s1._udp` and
+  `_sled_l1._udp` whether or not they were enumerated, for devices that do not
+  answer the enumeration.
 - A controller browsing for devices MUST ignore TXT keys it does not know.
+- The service names contain an underscore (`sled_s1`), which the service name
+  rules of [RFC6335] Section 5.1 do not allow, so they cannot be registered with
+  IANA. Common mDNS implementations accept them; one that enforces those rules
+  needs them relaxed to browse or announce these types.
 - The record is written when the device starts. It does not carry live values
   such as brightness or frame rate.
 
@@ -1888,6 +1899,9 @@ control traffic and deliberately do not hide pixel-frame sizes ([SN-MSG],
 - **[RFC6762]** Cheshire, S. and M. Krochmal, "Multicast DNS", RFC 6762.
 - **[RFC6763]** Cheshire, S. and M. Krochmal, "DNS-Based Service Discovery",
   RFC 6763.
+- **[RFC6335]** Cotton, M., Eggert, L., Touch, J., Westerlund, M. and S. Cheshire,
+  "Internet Assigned Numbers Authority (IANA) Procedures for the Management of the
+  Service Name and Transport Protocol Port Number Registry", BCP 165, RFC 6335.
 - *ShieldLED device protocol — design notes.*
   [`../design/application.md`](../design/application.md).
 - Artistic Licence, *Art-Net 4 Protocol Specification* — requires nodes to
