@@ -3,4 +3,4 @@
 # Python packages the renderer (tools/build_spec.py) and the vector generators
 # (vectors/*.py) need: pip install -r tools/requirements.txt
 markdown-it-py==4.3.0
-cryptography==50.0.2
+cryptography==51.0.1
